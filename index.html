@@ -1,0 +1,1208 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="InkRave Labs — AI-powered laser engraving and personalized gifts in Bangalore. Premium wood, metal, and crystal keepsakes crafted with precision." />
+  <meta name="theme-color" content="#C8A24A" />
+  <meta property="og:title" content="InkRave Labs | Precision That Makes Identity" />
+  <meta property="og:description" content="Personalized gifts crafted with AI-assisted laser precision." />
+  <meta property="og:image" content="images/logo.png" />
+  <title>InkRave Labs — Precision That Makes Identity</title>
+  <link rel="icon" href="images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="css/style.css?v=20260817resp1" />
+  <link rel="stylesheet" href="css/home-hero-bg.css?v=20260817lux1" />
+  <style>
+    /* Homepage Design 1 only — navbar/footer markup unchanged */
+    body.page-home {
+      --d1-cream: #f7f1e8;
+      --d1-cream-bar: #f1e5d1;
+      --d1-ink: #1a1a1a;
+      --d1-muted: #6b645c;
+      --d1-gold: #c4a052;
+      --d1-brown: #1a1a1a;
+      --font-d1-serif: "Playfair Display", Georgia, serif;
+      --font-d1-sans: "Poppins", system-ui, sans-serif;
+      background: #f7f1e8 !important;
+      color: var(--d1-ink);
+      overflow-x: hidden;
+    }
+
+    body.page-home::before,
+    body.page-home .marquee,
+    body.page-home .craft,
+    body.page-home .trust,
+    body.page-home .hero-bg,
+    body.page-home .scroll,
+    body.page-home .hero-trust,
+    body.page-home .hero-glow,
+    body.page-home .float-card,
+    body.page-home .home-collage {
+      display: none !important;
+    }
+
+    /* =========================================================
+       Hero ONLY — pixel match to reference (no features in hero)
+       ========================================================= */
+    body.page-home .hero.hero--home {
+      display: block;
+      min-height: 0 !important;
+      height: auto;
+      padding: 0;
+      margin: 0;
+      background-color: #f7f1e8 !important;
+      background-image:
+        radial-gradient(ellipse 95% 90% at 8% 38%, #fcf8f1 0%, transparent 58%),
+        radial-gradient(ellipse 70% 65% at 22% 55%, rgba(250, 245, 236, 0.75) 0%, transparent 62%),
+        radial-gradient(ellipse 55% 50% at 38% 28%, rgba(245, 237, 226, 0.45) 0%, transparent 58%),
+        radial-gradient(ellipse 80% 70% at 55% 75%, rgba(239, 228, 212, 0.35) 0%, transparent 65%),
+        linear-gradient(155deg, #faf6ef 0%, #f7f1e8 42%, #f3e9dc 100%) !important;
+      background-repeat: no-repeat !important;
+      background-size: cover !important;
+      overflow-x: hidden;
+      overflow-y: visible;
+      color: #1a1a1a;
+      isolation: isolate;
+    }
+
+    /* Soft golden four-point sparkles — left cream only, never over products */
+    body.page-home .hero-sparkles {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: min(42%, 520px);
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.7;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='900' viewBox='0 0 720 900' fill='%23c4a052'%3E%3Cpath opacity='.42' d='M92 118l3.2 8.8 8.8 3.2-8.8 3.2L92 142l-3.2-8.8-8.8-3.2 8.8-3.2z'/%3E%3Cpath opacity='.28' d='M168 210l2.1 5.8 5.8 2.1-5.8 2.1L168 226l-2.1-5.8-5.8-2.1 5.8-2.1z'/%3E%3Cpath opacity='.38' d='M48 268l2.6 7.2 7.2 2.6-7.2 2.6L48 288l-2.6-7.2-7.2-2.6 7.2-2.6z'/%3E%3Cpath opacity='.22' d='M220 96l1.6 4.4 4.4 1.6-4.4 1.6L220 108l-1.6-4.4-4.4-1.6 4.4-1.6z'/%3E%3Cpath opacity='.35' d='M132 340l3.6 9.8 9.8 3.6-9.8 3.6L132 367l-3.6-9.8-9.8-3.6 9.8-3.6z'/%3E%3Cpath opacity='.2' d='M260 300l1.4 3.8 3.8 1.4-3.8 1.4L260 310l-1.4-3.8-3.8-1.4 3.8-1.4z'/%3E%3Cpath opacity='.4' d='M70 430l2.8 7.6 7.6 2.8-7.6 2.8L70 451l-2.8-7.6-7.6-2.8 7.6-2.8z'/%3E%3Cpath opacity='.26' d='M190 470l2 5.4 5.4 2-5.4 2L190 485l-2-5.4-5.4-2 5.4-2z'/%3E%3Cpath opacity='.32' d='M36 520l2.2 6 6 2.2-6 2.2L36 537l-2.2-6-6-2.2 6-2.2z'/%3E%3Cpath opacity='.18' d='M248 540l1.5 4.1 4.1 1.5-4.1 1.5L248 551l-1.5-4.1-4.1-1.5 4.1-1.5z'/%3E%3Cpath opacity='.36' d='M110 600l3 8.2 8.2 3-8.2 3L110 623l-3-8.2-8.2-3 8.2-3z'/%3E%3Cpath opacity='.24' d='M200 160l1.8 5 5 1.8-5 1.8L200 174l-1.8-5-5-1.8 5-1.8z'/%3E%3Cpath opacity='.3' d='M280 400l2.4 6.6 6.6 2.4-6.6 2.4L280 418l-2.4-6.6-6.6-2.4 6.6-2.4z'/%3E%3Cpath opacity='.22' d='M150 720l2 5.5 5.5 2-5.5 2L150 735l-2-5.5-5.5-2 5.5-2z'/%3E%3Cpath opacity='.34' d='M55 760l2.7 7.4 7.4 2.7-7.4 2.7L55 780l-2.7-7.4-7.4-2.7 7.4-2.7z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      background-position: left center;
+    }
+
+    body.page-home .hero-inner {
+      display: grid !important;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      gap: 0.35rem;
+      align-items: center;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding:
+        calc(var(--nav) + 3.5rem)
+        0
+        4rem
+        clamp(1.75rem, 9vw, 8rem) !important;
+      position: relative;
+      z-index: 2;
+      box-sizing: border-box;
+    }
+
+    body.page-home .hero-copy {
+      position: relative;
+      z-index: 3;
+      max-width: 34rem;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      overflow: visible;
+      text-align: left;
+    }
+
+    body.page-home .hero .kicker {
+      color: #4a453f;
+      letter-spacing: 0.2em;
+      font-size: 0.68rem;
+      font-weight: 500;
+      margin: 0 0 1.5rem;
+      text-transform: uppercase;
+      font-family: var(--font-d1-sans);
+    }
+
+    body.page-home .hero .kicker span {
+      display: none;
+    }
+
+    body.page-home .hero h1 {
+      font-family: var(--font-d1-serif);
+      font-size: clamp(2.9rem, 5.6vw, 4.35rem);
+      line-height: 1.06;
+      color: #111;
+      margin: 0 0 1.4rem;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+      overflow: visible;
+    }
+
+    body.page-home .hero h1 .line {
+      display: block;
+      white-space: normal;
+    }
+
+    body.page-home .hero h1 .line-wrap {
+      display: block;
+    }
+
+    body.page-home .hero h1 .line-wrap .line {
+      display: inline;
+    }
+
+    body.page-home .hero h1 .line.accent {
+      display: inline;
+      font-family: var(--font-d1-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: #c4a052;
+      background: none !important;
+      -webkit-background-clip: unset !important;
+      background-clip: unset !important;
+      -webkit-text-fill-color: #c4a052;
+    }
+
+    body.page-home .lede {
+      color: #6b645c;
+      font-family: var(--font-d1-sans);
+      font-size: 1.02rem;
+      font-weight: 400;
+      line-height: 1.75;
+      max-width: 28rem;
+      margin: 0 0 2.15rem;
+    }
+
+    body.page-home .lede-soft {
+      display: none;
+    }
+
+    body.page-home .hero-actions {
+      margin: 0;
+      display: block;
+    }
+
+    body.page-home .hero-actions .btn,
+    body.page-home .hero-actions .btn.ghost,
+    body.page-home .hero-actions .btn.ghost.dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #000 !important;
+      color: #fff !important;
+      border: 1.5px solid #000 !important;
+      border-radius: 999px;
+      padding: 1rem 1.85rem;
+      font-family: var(--font-d1-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.3s ease,
+        border-color 0.3s ease !important;
+    }
+
+    body.page-home .hero-actions .btn:hover,
+    body.page-home .hero-actions .btn.ghost:hover,
+    body.page-home .hero-actions .btn.ghost.dark:hover {
+      background: #111 !important;
+      border-color: #111 !important;
+      color: #fff !important;
+    }
+
+    /* Right image — large, sharp, soft LEFT fade into cream (slightly smaller) */
+    body.page-home .hero-visual {
+      position: relative !important;
+      left: auto !important;
+      right: auto !important;
+      top: auto !important;
+      bottom: auto !important;
+      width: 92% !important;
+      max-width: 92% !important;
+      min-height: 0 !important;
+      margin: 0 0 0 auto !important;
+      display: block;
+      perspective: none !important;
+      z-index: 1;
+      align-self: center;
+      justify-self: end;
+      pointer-events: none;
+    }
+
+    body.page-home .hero-frame {
+      display: block !important;
+      position: relative !important;
+      width: 100%;
+      max-width: none !important;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 5 / 4;
+      border-radius: 0;
+      overflow: hidden;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      transition: none !important;
+      will-change: auto;
+      /* Soft feathered left edge — no hard white border line */
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.12) 2%,
+        rgba(0, 0, 0, 0.35) 5%,
+        rgba(0, 0, 0, 0.65) 9%,
+        rgba(0, 0, 0, 0.88) 13%,
+        #000 18%,
+        #000 100%
+      ) !important;
+      mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.12) 2%,
+        rgba(0, 0, 0, 0.35) 5%,
+        rgba(0, 0, 0, 0.65) 9%,
+        rgba(0, 0, 0, 0.88) 13%,
+        #000 18%,
+        #000 100%
+      ) !important;
+    }
+
+    body.page-home .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      image-rendering: auto;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      display: block;
+      transition: none !important;
+      filter: none;
+    }
+
+    body.page-home .hero-frame:hover .hero-photo,
+    body.page-home .hero-frame.is-tilt {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Removed cream overlay — it created the white border line */
+    body.page-home .hero-frame::after {
+      content: none !important;
+      display: none !important;
+      background: none !important;
+    }
+
+    /* Features AFTER hero — not part of hero reference */
+    body.page-home .home-features {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      background: #f1e5d1;
+      border-top: 1px solid rgba(42, 30, 23, 0.08);
+      border-bottom: 1px solid rgba(42, 30, 23, 0.08);
+      box-sizing: border-box;
+    }
+
+    body.page-home .home-features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      width: min(1100px, calc(100% - 4rem));
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.35rem 0 1.5rem;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      box-sizing: border-box;
+    }
+
+    body.page-home .home-feature {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.7rem;
+      text-align: left;
+      padding: 0.25rem 0.85rem 0.25rem 0;
+      position: relative;
+      min-width: 0;
+    }
+
+    body.page-home .home-feature:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 18%;
+      bottom: 18%;
+      right: 0;
+      width: 1px;
+      background: rgba(42, 30, 23, 0.12);
+    }
+
+    body.page-home .home-feature i,
+    body.page-home .home-feature svg {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      color: #b8860b;
+      stroke: #b8860b;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    body.page-home .home-feature-copy {
+      min-width: 0;
+    }
+
+    body.page-home .home-feature h3 {
+      font-family: var(--font-d1-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--d1-ink);
+      margin: 0 0 0.1rem;
+      line-height: 1.2;
+    }
+
+    body.page-home .home-feature p {
+      margin: 0;
+      color: var(--d1-muted);
+      font-family: var(--font-d1-sans);
+      font-size: 0.76rem;
+      line-height: 1.3;
+    }
+
+    /* Collection carousel — 4-up infinite with center focus */
+    body.page-home .home-collection {
+      padding: 3.75rem 0 4.75rem;
+      background: var(--d1-cream);
+      overflow: hidden;
+    }
+
+    body.page-home .home-collection .wrap {
+      width: min(1160px, calc(100% - 3rem));
+      max-width: none;
+    }
+
+    body.page-home .home-collection .section-head {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    body.page-home .home-collection .kicker {
+      display: none;
+    }
+
+    body.page-home .home-collection h2 {
+      font-family: var(--font-d1-serif);
+      font-size: clamp(1.45rem, 2.8vw, 1.85rem);
+      color: var(--d1-ink);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    body.page-home .home-collection h2 em {
+      font-style: normal;
+      color: inherit;
+      letter-spacing: inherit;
+      text-transform: uppercase;
+    }
+
+    body.page-home .home-cats-viewport {
+      --home-cat-gap: 0.85rem;
+      position: relative;
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+      padding: 1.5rem 0 1.75rem;
+      box-sizing: border-box;
+      overflow: hidden;
+      /* No side fade — cards must fill edge to edge */
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+
+    body.page-home .home-cats-track {
+      display: flex;
+      width: max-content;
+      min-width: 100%;
+      gap: 0;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    body.page-home .home-cats-track.is-marquee {
+      animation: homeCatsLoop var(--home-cats-duration, 45s) linear infinite;
+    }
+
+    @keyframes homeCatsLoop {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(calc(-1 * var(--home-cats-loop, 50%)), 0, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.page-home .home-cats-track,
+      body.page-home .home-cats-track.is-marquee {
+        width: 100%;
+        margin: 0 auto;
+        justify-content: center;
+        flex-wrap: wrap;
+        transform: none !important;
+        animation: none !important;
+        gap: var(--home-cat-gap);
+      }
+
+      body.page-home .home-cats-track .home-cats:not(:first-child) {
+        display: none;
+      }
+
+      body.page-home .home-cats {
+        padding-right: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--home-cat-gap);
+      }
+
+      body.page-home .home-cat {
+        width: min(46%, 168px) !important;
+        max-width: 168px;
+        flex: 0 1 min(46%, 168px);
+      }
+
+      body.page-home .home-cat.is-focus {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+
+    body.page-home .home-cats {
+      display: flex;
+      flex: 0 0 auto;
+      gap: var(--home-cat-gap);
+      padding-right: var(--home-cat-gap);
+    }
+
+    body.page-home .home-cat {
+      flex: 0 0 auto;
+      width: 150px; /* JS sets exact width for N-visible layout */
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(42, 30, 23, 0.08);
+      box-shadow: 0 5px 14px rgba(42, 30, 23, 0.04);
+      transform-origin: center center;
+      will-change: transform;
+      position: relative;
+      z-index: 1;
+    }
+
+    body.page-home .home-cat.is-focus {
+      /* focus styles applied after .cats-ready (product-style) */
+      z-index: 4;
+    }
+
+    body.page-home .home-cat:hover {
+      border-color: rgba(200, 162, 74, 0.45);
+    }
+
+    body.page-home .home-cat-media {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #e8dfd0;
+    }
+
+    body.page-home .home-cat-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transform-origin: center center;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    body.page-home .home-cat-label {
+      margin: 0;
+      padding: 0.7rem 0.4rem;
+      text-align: center;
+      background: #f7efe4;
+      font-family: var(--font-d1-sans);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--d1-ink);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* ===== Categories = Products-style motion (inline so it always loads) ===== */
+    body.page-home .home-collection {
+      position: relative;
+      isolation: isolate;
+    }
+
+    body.page-home .home-collection-dust {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    body.page-home .home-collection-dust span {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(200, 162, 74, 0.4);
+      animation: homeCatDustFloat var(--d, 9s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes homeCatDustFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.2; }
+      50% { transform: translate3d(var(--dx, 4px), var(--dy, -8px), 0); opacity: 0.4; }
+    }
+
+    @keyframes homeCatImgEntrance {
+      from { opacity: 0; transform: translateY(12px) scale(1); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes homeCatShimmer {
+      0% { opacity: 0; transform: translate3d(-120%, 0, 0) skewX(-14deg); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(120%, 0, 0) skewX(-14deg); }
+    }
+
+    body.page-home .home-collection .wrap,
+    body.page-home .home-collection .home-cats-viewport {
+      position: relative;
+      z-index: 1;
+    }
+
+    body.page-home .home-collection .section-head {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    body.page-home .home-collection.cats-inview .section-head {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    body.page-home .home-collection .home-cat {
+      transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.4s ease,
+        opacity 0.4s ease !important;
+    }
+
+    body.page-home .home-collection:not(.cats-inview) .home-cat {
+      opacity: 0.35;
+      transform: translateY(10px) scale(1) !important;
+    }
+
+    body.page-home .home-collection.cats-inview .home-cat {
+      opacity: 1 !important;
+      transform: translateY(0) scale(1) !important;
+      transition-delay: calc(0.1s + var(--cat-i, 0) * 0.08s) !important;
+    }
+
+    body.page-home .home-collection.cats-ready .home-cat {
+      transition-delay: 0s !important;
+    }
+
+    body.page-home .home-cat-media {
+      position: relative !important;
+      overflow: hidden !important;
+    }
+
+    body.page-home .home-collection:not(.cats-inview) .home-cat-media img {
+      opacity: 0.5;
+    }
+
+    body.page-home .home-collection.cats-inview .home-cat-media img {
+      animation: homeCatImgEntrance 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(0.15s + var(--cat-i, 0) * 0.08s);
+    }
+
+    body.page-home .home-collection.cats-ready .home-cat-media img {
+      opacity: 1 !important;
+      animation: none !important;
+      transform: scale(1);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    body.page-home .home-cat-media::after {
+      content: "";
+      position: absolute;
+      inset: -20% -40%;
+      background: linear-gradient(115deg, transparent 36%, rgba(255,255,255,0.22) 50%, transparent 64%);
+      transform: translate3d(-120%, 0, 0) skewX(-14deg);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Product-style hover / focus */
+    body.page-home .home-collection.cats-ready .home-cat.is-focus {
+      transform: translateY(-4px) scale(1.04) !important;
+      z-index: 4;
+      border-color: rgba(200, 162, 74, 0.5) !important;
+      box-shadow: 0 16px 38px rgba(200, 162, 74, 0.16), 0 6px 16px rgba(34, 34, 34, 0.04) !important;
+    }
+
+    body.page-home .home-collection.cats-ready .home-cat.is-focus .home-cat-media img {
+      transform: scale(1.03) !important;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      body.page-home .home-collection.cats-ready .home-cat:hover {
+        transform: translateY(-6px) scale(1) !important;
+        border-color: rgba(200, 162, 74, 0.5) !important;
+        box-shadow: 0 16px 38px rgba(200, 162, 74, 0.16), 0 6px 16px rgba(34, 34, 34, 0.04) !important;
+        z-index: 6;
+      }
+
+      body.page-home .home-collection.cats-ready .home-cat.is-focus:hover {
+        transform: translateY(-6px) scale(1.04) !important;
+      }
+
+      body.page-home .home-collection.cats-ready .home-cat:hover .home-cat-media img,
+      body.page-home .home-collection.cats-ready .home-cat.is-focus:hover .home-cat-media img {
+        transform: scale(1.05) !important;
+      }
+
+      body.page-home .home-collection.cats-ready .home-cat:hover .home-cat-label {
+        transform: translateY(-2px);
+      }
+
+      body.page-home .home-collection.cats-ready .home-cat:hover .home-cat-media::after {
+        animation: homeCatShimmer 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+    }
+
+    body.page-home .home-cats-track.is-marquee {
+      animation-play-state: running !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.page-home .home-collection .section-head,
+      body.page-home .home-collection .home-cat,
+      body.page-home .home-collection .home-cat-media img {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+      body.page-home .home-collection-dust { display: none !important; }
+    }
+
+    @media (max-width: 960px) {
+      body.page-home .home-cats-viewport {
+        --home-cat-gap: 0.7rem;
+        padding: 1.25rem 0 1.45rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body.page-home .home-cats-viewport {
+        --home-cat-gap: 0.6rem;
+        padding: 1.1rem 0 1.25rem;
+      }
+    }
+
+    @media (max-width: 960px) {
+      body.page-home .hero.hero--home {
+        padding: 0;
+        overflow-x: hidden;
+      }
+
+      body.page-home .hero-inner {
+        grid-template-columns: 1fr !important;
+        gap: 1.75rem;
+        width: 100%;
+        max-width: none;
+        padding: calc(var(--nav) + 1.75rem) 1.25rem 2rem !important;
+      }
+
+      body.page-home .hero-copy {
+        order: 1;
+        max-width: none;
+        padding: 0;
+      }
+
+      body.page-home .hero-visual {
+        order: 2;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        pointer-events: none;
+        justify-self: stretch;
+      }
+
+      body.page-home .hero-frame {
+        min-height: 0;
+        aspect-ratio: 5 / 4;
+        height: auto;
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(0, 0, 0, 0.2) 4%,
+          rgba(0, 0, 0, 0.7) 10%,
+          #000 16%,
+          #000 100%
+        );
+        mask-image: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(0, 0, 0, 0.2) 4%,
+          rgba(0, 0, 0, 0.7) 10%,
+          #000 16%,
+          #000 100%
+        );
+      }
+
+      body.page-home .hero-sparkles {
+        width: min(70%, 100%);
+        max-width: none;
+        opacity: 0.5;
+      }
+
+      body.page-home .hero-frame::after {
+        content: none !important;
+        display: none !important;
+        background: none !important;
+      }
+
+      body.page-home .home-features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: min(100% - 2rem, 560px);
+        max-width: 560px;
+      }
+
+      body.page-home .home-feature:nth-child(2n)::after {
+        display: none;
+      }
+
+      body.page-home .home-feature:nth-child(-n+2) {
+        border-bottom: 1px solid rgba(42, 30, 23, 0.1);
+        padding-bottom: 1rem;
+        margin-bottom: 0.75rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body.page-home .hero h1 {
+        font-size: clamp(2.15rem, 9.5vw, 2.85rem);
+      }
+
+      body.page-home .hero .kicker {
+        font-size: 0.58rem;
+        letter-spacing: 0.12em;
+      }
+
+      body.page-home .home-feature {
+        padding-right: 0.45rem;
+        gap: 0.5rem;
+      }
+
+      body.page-home .home-feature h3 {
+        font-size: 0.8rem;
+      }
+
+      body.page-home .home-feature p {
+        font-size: 0.72rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      body.page-home .home-features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body.page-home .home-feature:not(:last-child)::after {
+        display: none;
+      }
+
+      body.page-home .home-feature:nth-child(-n+2) {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0.3rem;
+      }
+
+      body.page-home .home-feature:not(:last-child) {
+        border-bottom: 1px solid rgba(42, 30, 23, 0.1);
+        padding-bottom: 0.8rem;
+        margin-bottom: 0.55rem;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="css/lux-motion.css?v=20260817lux1" />
+  <link rel="stylesheet" href="css/home-collection-motion.css?v=20260817catsFix2" />
+</head>
+
+<body class="page-home">
+  <div class="loader" id="loader"><img src="images/logo.png" alt="" width="64" height="64" />
+    <div class="loader-line"><i></i></div>
+  </div>
+  <div class="progress" id="progress"></div>
+
+  <!-- Page transition overlay: shown briefly on every internal navigation -->
+  <div class="page-transition" id="pageTransition" aria-hidden="true">
+    <div class="page-transition-inner">
+      <img src="images/logo-transparent-cropped.png" alt="" class="pt-logo" width="60" height="80" loading="eager" />
+      <p class="pt-text">INKRAVE <em>LABS</em></p>
+      <div class="pt-bar"><span></span></div>
+    </div>
+  </div>
+
+  <canvas id="luxParticles" class="lux-particles" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <div class="nav-shell">
+      <a href="index.html" class="logo">
+        <img src="images/logo-transparent-cropped.png" alt="InkRave Labs" width="58" height="72" />
+        <span>INKRAVE <em>LABS</em></span>
+      </a>
+      <nav class="menu" id="menu">
+        <a href="index.html" class="active">HOME</a>
+        <a href="categories.html">CATEGORIES</a>
+        <a href="products.html">PRODUCTS</a>
+        <a href="how-to-order.html">HOW TO ORDER</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="about.html">ABOUT US</a>
+        <a href="contact.html">CONTACT US</a>
+      </nav>
+      <div class="nav-end">
+        <a href="tel:+919353051017" class="nav-call magnetic"><i data-lucide="phone"></i></a>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero hero--lux hero--home" aria-label="Hero" style="background-color:#f7f1e8 !important;background-image:radial-gradient(ellipse 95% 90% at 8% 38%,#fcf8f1 0%,transparent 58%),radial-gradient(ellipse 70% 65% at 22% 55%,rgba(250,245,236,0.75) 0%,transparent 62%),radial-gradient(ellipse 55% 50% at 38% 28%,rgba(245,237,226,0.45) 0%,transparent 58%),radial-gradient(ellipse 80% 70% at 55% 75%,rgba(239,228,212,0.35) 0%,transparent 65%),linear-gradient(155deg,#faf6ef 0%,#f7f1e8 42%,#f3e9dc 100%) !important;">
+      <div class="hero-sparkles" aria-hidden="true"></div>
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-orb hero-orb-a"></div>
+        <div class="hero-orb hero-orb-b"></div>
+        <div class="hero-orb hero-orb-c"></div>
+        <div class="hero-grain"></div>
+        <canvas id="heroDust" class="hero-dust"></canvas>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="kicker">Personalized gifts, made with love</p>
+          <h1>
+            <span class="line">Every Memory</span>
+            <span class="line-wrap"><span class="line">Deserves </span><span class="line accent">Forever</span></span>
+          </h1>
+          <p class="lede">Transform your cherished moments into timeless personalized treasures.</p>
+          <div class="hero-actions">
+            <a href="products.html" class="btn ghost dark">Explore Collection →</a>
+          </div>
+          <ul class="hero-trust" aria-label="Why customers trust us">
+            <li><i data-lucide="star" aria-hidden="true"></i><span>500+ Happy Customers</span></li>
+            <li><i data-lucide="gift" aria-hidden="true"></i><span>Personalized Gifts</span></li>
+            <li><i data-lucide="truck" aria-hidden="true"></i><span>Fast Delivery</span></li>
+            <li><i data-lucide="leaf" aria-hidden="true"></i><span>Premium Wood</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" id="heroVisual">
+          <div class="hero-frame">
+            <img src="images/hero-gifts.jpg?v=20260817noHeartSm"
+              alt="Personalized engraved gifts — wooden frame, keepsake box, pen, keychain and plaque"
+              class="hero-photo" width="1024" height="810" fetchpriority="high" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="home-features" id="features" aria-label="Why choose InkRave">
+      <div class="home-features-grid">
+        <article class="home-feature">
+          <i data-lucide="gem" aria-hidden="true"></i>
+          <div class="home-feature-copy">
+            <h3>Premium Quality</h3>
+            <p>Finest materials</p>
+          </div>
+        </article>
+        <article class="home-feature">
+          <i data-lucide="pencil-ruler" aria-hidden="true"></i>
+          <div class="home-feature-copy">
+            <h3>Custom Made</h3>
+            <p>Made just for you</p>
+          </div>
+        </article>
+        <article class="home-feature">
+          <i data-lucide="gift" aria-hidden="true"></i>
+          <div class="home-feature-copy">
+            <h3>Perfect Gift</h3>
+            <p>For every occasion</p>
+          </div>
+        </article>
+        <article class="home-feature">
+          <i data-lucide="truck" aria-hidden="true"></i>
+          <div class="home-feature-copy">
+            <h3>Fast Delivery</h3>
+            <p>Safe &amp; on time</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- MARQUEE (kept in DOM for content; visually hidden on home Design 1) -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Pen Stands</span><span>·</span><span>Metal Keychains</span><span>·</span><span>LED
+          Crystal</span><span>·</span><span>Bracelets</span><span>·</span><span>Wooden
+          Portraits</span><span>·</span><span>Frames</span><span>·</span>
+        <span>Pen Stands</span><span>·</span><span>Metal Keychains</span><span>·</span><span>LED
+          Crystal</span><span>·</span><span>Bracelets</span><span>·</span><span>Wooden
+          Portraits</span><span>·</span><span>Frames</span><span>·</span>
+      </div>
+    </div>
+
+    <!-- CRAFT (kept for existing content/links; hidden visually on Design 1 home) -->
+    <section class="craft" id="craft">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Why InkRave</p>
+          <h2>Built for trust.<br /><em>Finished for wonder.</em></h2>
+        </div>
+        <div class="craft-bento">
+          <article class="bento large">
+            <i data-lucide="cpu"></i>
+            <h3>AI Assisted Precision</h3>
+            <p>Smart placement that keeps every portrait and name razor-sharp.</p>
+          </article>
+          <article class="bento">
+            <i data-lucide="layers"></i>
+            <h3>Premium Materials</h3>
+            <p>Wood, metal, and acrylic chosen for feel and longevity.</p>
+          </article>
+          <article class="bento">
+            <i data-lucide="zap"></i>
+            <h3>Laser Engraving</h3>
+            <p>Professional systems. Permanent detail.</p>
+          </article>
+          <article class="bento wide">
+            <i data-lucide="heart-handshake"></i>
+            <h3>Customer Obsession</h3>
+            <p>Design approval, quality checks, and packaging that feels like a gift before it's opened.</p>
+          </article>
+          <article class="bento">
+            <i data-lucide="timer"></i>
+            <h3>Fast Delivery</h3>
+            <p>Quick turnaround across India.</p>
+          </article>
+          <article class="bento">
+            <i data-lucide="wallet"></i>
+            <h3>Fair Luxury</h3>
+            <p>Boutique quality without the markup.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES — Design 1 collection carousel -->
+    <section class="home-collection" id="collection" aria-label="Explore our collection">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Explore Our Collection</h2>
+        </div>
+      </div>
+      <div class="home-cats-viewport" aria-label="Collection categories">
+        <div class="home-cats-track">
+          <div class="home-cats">
+            <a class="home-cat" href="frames.html" aria-label="Explore Frames">
+              <div class="home-cat-media"><img src="images/frame-1.jpg" alt="Photo Frames" width="600" height="800" loading="eager" decoding="async" /></div>
+              <p class="home-cat-label">Photo Frames</p>
+            </a>
+            <a class="home-cat" href="keychains.html" aria-label="Explore Keychains">
+              <div class="home-cat-media"><img src="images/keychain-1.jpg" alt="Keychains" width="600" height="800" loading="eager" decoding="async" /></div>
+              <p class="home-cat-label">Keychains</p>
+            </a>
+            <a class="home-cat" href="pen-stands.html" aria-label="Explore Pen Stands">
+              <div class="home-cat-media"><img src="images/pen-stand-1.jpg" alt="Pen Stands" width="600" height="800" loading="eager" decoding="async" /></div>
+              <p class="home-cat-label">Pen Stands</p>
+            </a>
+            <a class="home-cat" href="led-crystal.html" aria-label="Explore LED Crystal">
+              <div class="home-cat-media"><img src="images/multicolor-keychain-1.jpg" alt="LED Crystal" width="600" height="800" loading="lazy" decoding="async" /></div>
+              <p class="home-cat-label">LED Crystal</p>
+            </a>
+            <a class="home-cat" href="wooden-gifts.html" aria-label="Explore Wooden Gifts">
+              <div class="home-cat-media"><img src="images/wooden-keychain-3.jpg" alt="Wooden Gifts" width="600" height="800" loading="lazy" decoding="async" /></div>
+              <p class="home-cat-label">Wooden Gifts</p>
+            </a>
+            <a class="home-cat" href="bracelets.html" aria-label="Explore Bracelets">
+              <div class="home-cat-media"><img src="images/bracelet-1.jpg" alt="Bracelets" width="600" height="800" loading="lazy" decoding="async" /></div>
+              <p class="home-cat-label">Bracelets</p>
+            </a>
+          </div>
+          <div class="home-cats" aria-hidden="true">
+            <a class="home-cat" href="frames.html" tabindex="-1">
+              <div class="home-cat-media"><img src="images/frame-1.jpg" alt="" width="600" height="800" loading="lazy" decoding="async" /></div>
+              <p class="home-cat-label">Photo Frames</p>
+            </a>
+            <a class="home-cat" href="keychains.html" tabindex="-1">
+              <div class="home-cat-media"><img src="images/keychain-1.jpg" alt="" width="600" height="800" loading="lazy" decoding="async" /></div>
+              <p class="home-cat-label">Keychains</p>
+            </a>
+            <a class="home-cat" href="pen-stands.html" tabindex="-1">
+              <div class="home-cat-media"><img src="images/pen-stand-1.jpg" alt="" width="600" height="800" loading="lazy" decoding="async" /></div>
+              <p class="home-cat-label">Pen Stands</p>
+            </a>
+            <a class="home-cat" href="led-crystal.html" tabindex="-1">
+              <div class="home-cat-media"><img src="images/multicolor-keychain-1.jpg" alt="" width="600" height="800" loading="lazy" decoding="async" /></div>
+              <p class="home-cat-label">LED Crystal</p>
+            </a>
+            <a class="home-cat" href="wooden-gifts.html" tabindex="-1">
+              <div class="home-cat-media"><img src="images/wooden-keychain-3.jpg" alt="" width="600" height="800" loading="lazy" decoding="async" /></div>
+              <p class="home-cat-label">Wooden Gifts</p>
+            </a>
+            <a class="home-cat" href="bracelets.html" tabindex="-1">
+              <div class="home-cat-media"><img src="images/bracelet-1.jpg" alt="" width="600" height="800" loading="lazy" decoding="async" /></div>
+              <p class="home-cat-label">Bracelets</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="trust" id="trust">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="kicker diamond"><span aria-hidden="true">◆</span> Why InkRave <span aria-hidden="true">◆</span></p>
+          <h2>Trusted with <em>memories.</em></h2>
+          <p class="sub">Numbers that matter — because every engraved piece carries someone's love.</p>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card">
+            <i data-lucide="heart-handshake"></i>
+            <strong class="count" data-target="2500">0</strong>
+            <span>Happy Customers</span>
+          </article>
+          <article class="trust-card">
+            <i data-lucide="sparkles"></i>
+            <strong class="count" data-target="4800">0</strong>
+            <span>Orders Completed</span>
+          </article>
+          <article class="trust-card">
+            <i data-lucide="award"></i>
+            <strong class="count" data-target="5">0</strong>
+            <span>Years of Craft</span>
+          </article>
+          <article class="trust-card">
+            <i data-lucide="truck"></i>
+            <strong>Pan-India</strong>
+            <span>Fast Delivery</span>
+          </article>
+          <article class="trust-card">
+            <i data-lucide="shield-check"></i>
+            <strong>Guaranteed</strong>
+            <span>Quality Promise</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <img src="images/logo.png" alt="" width="48" height="48" />
+        <p class="giant">INKRAVE</p>
+        <p class="tag">AI-Powered Precision That Makes Identity.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="categories.html">Categories</a>
+          <a href="products.html">Products</a>
+          <a href="how-to-order.html">How to Order</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+        <div>
+          <h4>Craft</h4>
+          <a href="categories.html">Pen Stands</a>
+          <a href="categories.html">Keychains</a>
+          <a href="categories.html">Multicolor</a>
+          <a href="categories.html">Bracelets</a>
+          <a href="categories.html">Wooden</a>
+          <a href="categories.html">Frames</a>
+        </div>
+        <div>
+          <h4>Studio</h4>
+          <a href="tel:+919353051017">+91 9353051017</a>
+          <p>Bangalore 560045</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
+                data-lucide="instagram"></i></a>
+            <a href="https://wa.me/919353051017" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i
+                data-lucide="message-circle"></i></a>
+            <a href="tel:+919353051017" aria-label="Call"><i data-lucide="phone"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom wrap">
+      <p>&copy; <span id="year"></span> InkRave Labs. Crafted with precision.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919353051017" class="wa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg
+      viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="currentColor"
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg></a>
+  <button class="top" id="topBtn" aria-label="Top"><i data-lucide="arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0"></script>
+  <script src="js/main.js?v=20260817resp1"></script>
+  <script src="js/lux-motion.js?v=20260817lux1"></script>
+  <script src="js/home-collection-motion.js?v=20260817catsFix2"></script>
+</body>
+
+</html>
+

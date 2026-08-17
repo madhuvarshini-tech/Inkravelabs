@@ -1,0 +1,32 @@
+/* Homepage hero background — warm ivory; frames stay fully visible */
+body.page-home {
+  background: #f7f1e8 !important;
+  background-color: #f7f1e8 !important;
+}
+
+body.page-home .hero.hero--home,
+body.page-home section.hero.hero--home {
+  background-color: #f7f1e8 !important;
+  background-image:
+    radial-gradient(ellipse 95% 90% at 8% 38%, #fcf8f1 0%, transparent 58%),
+    radial-gradient(ellipse 70% 65% at 22% 55%, rgba(250, 245, 236, 0.75) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 50% at 38% 28%, rgba(245, 237, 226, 0.45) 0%, transparent 58%),
+    radial-gradient(ellipse 80% 70% at 55% 75%, rgba(239, 228, 212, 0.35) 0%, transparent 65%),
+    linear-gradient(155deg, #faf6ef 0%, #f7f1e8 42%, #f3e9dc 100%) !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+}
+
+body.page-home .hero.hero--home .hero-frame::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+body.page-home .home-features {
+  background: #f1e5d1 !important;
+}
+
+body.page-home .home-collection {
+  background: #f7f1e8 !important;
+}

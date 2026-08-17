@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="InkRave Labs — AI-powered laser engraving and personalized gifts in Bangalore. Premium wood, metal, and crystal keepsakes crafted with precision." />
+  <meta name="theme-color" content="#C8A24A" />
+  <meta property="og:title" content="InkRave Labs | Precision That Makes Identity" />
+  <meta property="og:description" content="Personalized gifts crafted with AI-assisted laser precision." />
+  <meta property="og:image" content="images/logo.png" />
+  <title>Products | InkRave Labs</title>
+  <link rel="icon" href="images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="css/style.css?v=20260817resp1" />
+  <style>
+    /* =========================================================
+       PRODUCTS SECTION — Clean, Elegant, Professional Layout
+       ========================================================= */
+
+    .product-category {
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(200, 162, 74, 0.16);
+    }
+
+    .product-category:first-of-type {
+      margin-top: 0;
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .category-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-d);
+      font-size: clamp(1.4rem, 2vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .category-title::before {
+      content: "◆";
+      color: var(--gold);
+      font-size: 0.8rem;
+      transform: translateY(-0.06em);
+    }
+
+    .category-viewall {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--gold-d);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.3s var(--ease);
+    }
+
+    .category-viewall:hover {
+      color: var(--gold);
+    }
+
+    .category-carousel {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+
+    #galleryMasonry {
+      display: block !important;
+      column-count: 1 !important;
+      column-gap: 0 !important;
+      width: 100% !important;
+    }
+
+    #galleryMasonry > * {
+      display: block;
+      width: 100%;
+      break-inside: avoid;
+      margin: 0 0 1.8rem;
+    }
+
+    .category-viewport {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-behavior: smooth;
+      padding: 0.5rem 0.25rem 1rem;
+      width: 100%;
+    }
+
+    .category-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-track {
+      display: flex;
+      gap: 1.75rem !important;
+      width: max-content;
+      min-width: 100%;
+      align-items: stretch;
+      padding: 0 0.15rem;
+    }
+
+    /* Product Cards Sizing & Layout */
+    .category-track > .g-card,
+    .category-track > .view-all-card {
+      flex: 0 0 300px !important;
+      width: 300px !important;
+      min-width: 300px !important;
+      max-width: 300px !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    .category-track .g-card {
+      display: block !important;
+      cursor: pointer !important;
+    }
+
+    /* Clean Card Container */
+    .category-track .g-card-inner {
+      position: relative !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100% !important;
+      border-radius: 20px !important;
+      background: #ffffff !important;
+      border: 1px solid rgba(200, 162, 74, 0.24) !important;
+      box-shadow: 0 8px 24px rgba(34, 34, 34, 0.05), 0 1px 0 rgba(255, 255, 255, 0.9) inset !important;
+      transform: none !important;
+      animation: none !important;
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease) !important;
+      overflow: hidden !important;
+    }
+
+    /* Kill tilt and floating animations in product rows */
+    .category-track .g-card.float-y .g-card-inner,
+    .category-track .g-card.float-x .g-card-inner,
+    .category-track .g-card.float-diag .g-card-inner,
+    .category-track .g-card.slow .g-card-inner,
+    .category-track .g-card.is-inview .g-card-inner {
+      animation: none !important;
+      animation-play-state: paused !important;
+    }
+
+    /* Card Hover State */
+    .category-track .g-card:hover .g-card-inner,
+    .category-track .g-card.is-tilt .g-card-inner {
+      transform: translateY(-6px) !important;
+      border-color: rgba(200, 162, 74, 0.5) !important;
+      box-shadow: 0 16px 38px rgba(200, 162, 74, 0.16), 0 6px 16px rgba(34, 34, 34, 0.04) !important;
+    }
+
+    /* Image Wrapper — Uniform Height & Proportions */
+    .category-track .g-card .g-media,
+    .category-track .g-card .g-media.h-portrait,
+    .category-track .g-card .g-media.h-square,
+    .category-track .g-card .g-media.h-landscape,
+    .category-track .g-card .g-media.h-feature {
+      position: relative !important;
+      width: 100% !important;
+      height: 225px !important;
+      min-height: 225px !important;
+      max-height: 225px !important;
+      aspect-ratio: auto !important;
+      overflow: hidden !important;
+      background: #faf6ec !important;
+      border-bottom: 1px solid rgba(200, 162, 74, 0.12) !important;
+    }
+
+    /* One-time subtle entrance animation for product images when section opens */
+    @keyframes prodImgEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Sharp, Properly Fitted Images */
+    .category-track .g-card .g-media img {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: center !important;
+      transition: transform 0.5s var(--ease) !important;
+      display: block !important;
+      animation: prodImgEntrance 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .category-track .g-card .g-media img {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    .category-track .g-card:hover .g-media img {
+      transform: scale(1.05) !important;
+    }
+
+    /* Keep overlay on the image only — hidden until hover */
+    .category-track .g-card .g-media {
+      position: relative !important;
+    }
+
+    .category-track .g-card .g-media .g-overlay,
+    .category-track .g-card .g-overlay {
+      position: absolute !important;
+      inset: 0 !important;
+      height: auto !important;
+      opacity: 0 !important;
+      transform: translateY(6px) !important;
+      pointer-events: none !important;
+      background: linear-gradient(
+        to top,
+        rgba(10, 10, 10, 0.78) 0%,
+        rgba(10, 10, 10, 0.42) 42%,
+        transparent 100%
+      ) !important;
+      justify-content: flex-end !important;
+      padding: 1.15rem 1.1rem 1.05rem !important;
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease) !important;
+    }
+
+    .category-track .g-card .g-media:hover .g-overlay,
+    .category-track .g-card .g-media:focus-within .g-overlay {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .category-track .g-card .g-tag {
+      color: var(--gold-l) !important;
+      border-color: rgba(200, 162, 74, 0.65) !important;
+      background: rgba(10, 10, 10, 0.25);
+    }
+
+    .category-track .g-card .g-overlay h3 {
+      color: #fff !important;
+      font-size: 1.2rem !important;
+      margin: 0 0 0.3rem !important;
+    }
+
+    .category-track .g-card .g-overlay p {
+      color: rgba(255, 255, 255, 0.88) !important;
+      margin: 0 0 0.7rem !important;
+    }
+
+    /* View Product — gold text link, only visible with overlay on hover */
+    .category-track .g-card .g-cta,
+    .category-track .g-card .view-product {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--gold-l) !important;
+      font-family: var(--font-b);
+      font-size: 0.82rem !important;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-decoration: none !important;
+      pointer-events: auto !important;
+      cursor: pointer;
+      transition: color 0.3s var(--ease), transform 0.3s var(--ease);
+      width: fit-content;
+    }
+
+    .category-track .g-card .g-cta:hover,
+    .category-track .g-card .view-product:hover {
+      color: var(--gold) !important;
+      transform: translateX(2px);
+    }
+
+    /* Do not force overlay visible on whole-card hover */
+    .category-track .g-card:hover .g-overlay {
+      opacity: 0 !important;
+    }
+
+    .category-track .g-card .g-media:hover .g-overlay,
+    .category-track .g-card .g-media:focus-within .g-overlay {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    /* BUY NOW — navy with gold hover (shared look with View All pages) */
+    .category-track .g-card .buy-now {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: calc(100% - 2rem);
+      margin: 0.95rem 1rem 1.15rem;
+      padding: 0.72rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 162, 74, 0.18);
+      background: #1f2937 !important;
+      color: #fff !important;
+      font-family: var(--font-b);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none !important;
+      box-shadow: 0 8px 18px rgba(31, 41, 55, 0.2);
+      transition:
+        background 0.3s var(--ease),
+        color 0.3s var(--ease),
+        border-color 0.3s var(--ease),
+        transform 0.3s var(--ease),
+        box-shadow 0.3s var(--ease);
+      position: relative;
+      z-index: 4;
+      flex-shrink: 0;
+      box-sizing: border-box;
+      align-self: center;
+    }
+
+    .category-track .g-card .buy-now:hover,
+    .category-track .g-card .buy-now:focus-visible {
+      background: linear-gradient(135deg, var(--gold-l), var(--gold), var(--gold-d)) !important;
+      border-color: transparent;
+      color: #fff !important;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(200, 162, 74, 0.35);
+      outline: none;
+      filter: none;
+    }
+
+    .category-track .g-card .buy-now:active,
+    .category-track .g-card .buy-now.is-bursting,
+    .category-track .g-card .buy-now.is-bursting:hover,
+    .category-track .g-card .buy-now.is-bursting:focus-visible {
+      background: #1f2937 !important;
+      border-color: rgba(200, 162, 74, 0.18) !important;
+      color: #fff !important;
+      transform: none;
+      box-shadow: 0 8px 18px rgba(31, 41, 55, 0.2);
+      filter: none;
+    }
+
+    .category-track .g-card .buy-now:active {
+      transform: none;
+      filter: none;
+    }
+
+    .category-track .g-card-inner {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    /* View All Card Styling */
+    .view-all-card {
+      display: flex !important;
+      align-items: stretch !important;
+      justify-content: center !important;
+      min-height: 100% !important;
+      overflow: hidden !important;
+      position: relative !important;
+      text-decoration: none !important;
+    }
+
+    .view-all-inner {
+      position: relative !important;
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      min-height: 100% !important;
+      background: #ffffff !important;
+      border: 1px solid rgba(200, 162, 74, 0.24) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 8px 24px rgba(34, 34, 34, 0.05) !important;
+      color: var(--ink) !important;
+      text-align: center !important;
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease) !important;
+      overflow: hidden !important;
+    }
+
+    .view-all-inner:hover {
+      border-color: rgba(200, 162, 74, 0.5) !important;
+      transform: translateY(-6px) !important;
+      box-shadow: 0 16px 38px rgba(200, 162, 74, 0.16) !important;
+    }
+
+    .view-all-collage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.8fr 1.15fr;
+      gap: 10px;
+      width: 100%;
+      height: 100%;
+      min-height: 225px;
+      padding: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250, 246, 236, 0.95));
+    }
+
+    .view-all-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      height: 100%;
+    }
+
+    .view-all-tile {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #faf6ec;
+      border: 1px solid rgba(200, 162, 74, 0.15);
+    }
+
+    .view-all-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .view-all-overlay {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(200, 162, 74, 0.35);
+      box-shadow: 0 6px 18px rgba(34, 34, 34, 0.08);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .view-all-overlay span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    .view-all-overlay .arrow {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    /* Carousel Navigation Arrows */
+    .category-arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 5;
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 162, 74, 0.4);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: 0.3s var(--ease);
+      box-shadow: 0 6px 20px rgba(19, 18, 16, 0.08);
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .category-arrow:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--gold-l), var(--gold), var(--gold-d));
+      border-color: transparent;
+      color: var(--white);
+      transform: translateY(-50%) scale(1.08);
+      box-shadow: 0 10px 24px rgba(200, 162, 74, 0.35);
+    }
+
+    .category-arrow:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
+    .category-arrow.prev {
+      left: -0.9rem;
+    }
+
+    .category-arrow.next {
+      right: -0.9rem;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 980px) {
+      .category-track {
+        gap: 1.25rem !important;
+      }
+
+      .category-track > .g-card,
+      .category-track > .view-all-card {
+        flex: 0 0 260px !important;
+        width: 260px !important;
+        min-width: 260px !important;
+        max-width: 260px !important;
+      }
+
+      .category-track .g-card .g-media,
+      .category-track .g-card .g-media.h-portrait,
+      .category-track .g-card .g-media.h-square,
+      .category-track .g-card .g-media.h-landscape,
+      .category-track .g-card .g-media.h-feature {
+        height: 200px !important;
+        min-height: 200px !important;
+        max-height: 200px !important;
+      }
+
+      .category-track .g-card .g-overlay {
+        height: auto !important;
+      }
+
+      .category-arrow.prev {
+        left: 0.25rem;
+      }
+
+      .category-arrow.next {
+        right: 0.25rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .category-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .category-title {
+        font-size: 1.2rem;
+        letter-spacing: 0.04em;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+
+      .category-carousel {
+        max-width: 100%;
+      }
+
+      .category-viewport {
+        padding: 0.4rem 0 1rem;
+        max-width: 100%;
+      }
+
+      .category-track {
+        gap: 0.85rem !important;
+      }
+
+      .category-track > .g-card,
+      .category-track > .view-all-card {
+        flex: 0 0 min(78vw, 240px) !important;
+        width: min(78vw, 240px) !important;
+        min-width: min(78vw, 240px) !important;
+        max-width: min(78vw, 240px) !important;
+      }
+
+      .category-track .g-card .g-media,
+      .category-track .g-card .g-media.h-portrait,
+      .category-track .g-card .g-media.h-square,
+      .category-track .g-card .g-media.h-landscape,
+      .category-track .g-card .g-media.h-feature {
+        height: 180px !important;
+        min-height: 180px !important;
+        max-height: 180px !important;
+      }
+
+      .category-track .g-card .g-overlay {
+        height: auto !important;
+      }
+
+      .category-track .g-card .buy-now {
+        width: calc(100% - 1.5rem);
+        margin: 0.75rem 0.75rem 0.95rem;
+        padding: 0.65rem 1rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+      }
+
+      .category-track .g-card .g-media img {
+        object-fit: cover !important;
+        object-position: center !important;
+      }
+
+      .category-arrow {
+        width: 2.35rem;
+        height: 2.35rem;
+        font-size: 1.15rem;
+      }
+
+      .category-arrow.prev {
+        left: 0.15rem;
+      }
+
+      .category-arrow.next {
+        right: 0.15rem;
+      }
+
+      .view-all-overlay {
+        font-size: 0.64rem;
+        padding: 0.5rem 0.85rem;
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .category-track > .g-card,
+      .category-track > .view-all-card {
+        flex: 0 0 min(84vw, 220px) !important;
+        width: min(84vw, 220px) !important;
+        min-width: min(84vw, 220px) !important;
+        max-width: min(84vw, 220px) !important;
+      }
+
+      .category-track .g-card .g-media,
+      .category-track .g-card .g-media.h-portrait,
+      .category-track .g-card .g-media.h-square,
+      .category-track .g-card .g-media.h-landscape,
+      .category-track .g-card .g-media.h-feature {
+        height: 160px !important;
+        min-height: 160px !important;
+        max-height: 160px !important;
+      }
+
+      .category-track .g-card .g-overlay {
+        height: auto !important;
+      }
+
+      .category-track .g-card .buy-now {
+        width: calc(100% - 1.25rem);
+        margin: 0.65rem 0.625rem 0.85rem;
+        padding: 0.6rem 0.85rem;
+        font-size: 0.66rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader"><img src="images/logo.png" alt="" width="64" height="64" /><div class="loader-line"><i></i></div></div>
+  <div class="progress" id="progress"></div>
+
+  <!-- Page transition overlay: shown briefly on every internal navigation -->
+  <div class="page-transition" id="pageTransition" aria-hidden="true">
+    <div class="page-transition-inner">
+      <img src="images/logo-transparent-cropped.png" alt="" class="pt-logo" width="60" height="80" loading="eager" />
+      <p class="pt-text">INKRAVE <em>LABS</em></p>
+      <div class="pt-bar"><span></span></div>
+    </div>
+  </div>
+
+  <canvas id="luxParticles" class="lux-particles" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <div class="nav-shell">
+      <a href="index.html" class="logo">
+        <img src="images/logo-transparent-cropped.png" alt="InkRave Labs" width="58" height="72" />
+        <span>INKRAVE <em>LABS</em></span>
+      </a>
+      <nav class="menu" id="menu">
+        <a href="index.html">HOME</a>
+        <a href="categories.html">CATEGORIES</a>
+        <a href="products.html" class="active">PRODUCTS</a>
+        <a href="how-to-order.html">HOW TO ORDER</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="about.html">ABOUT US</a>
+        <a href="contact.html">CONTACT US</a>
+      </nav>
+      <div class="nav-end">
+        <a href="tel:+919353051017" class="nav-call magnetic"><i data-lucide="phone"></i></a>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+      <div class="gallery-aura" aria-hidden="true">
+        <span class="g-glow a"></span>
+        <span class="g-glow b"></span>
+        <span class="g-glow c"></span>
+        <span class="g-dots"></span>
+        <span class="g-dots b"></span>
+        <svg class="g-curve" viewBox="0 0 800 200" fill="none" preserveAspectRatio="none">
+          <path d="M0 140 C180 40 320 180 520 90 C640 40 720 110 800 70" stroke="rgba(200,162,74,0.22)" stroke-width="1.2" />
+        </svg>
+        <svg class="g-curve low" viewBox="0 0 900 180" fill="none" preserveAspectRatio="none">
+          <path d="M0 80 C220 160 380 20 560 100 C700 150 820 40 900 90" stroke="rgba(200,162,74,0.14)" stroke-width="1" />
+        </svg>
+        <canvas id="galleryDust" class="gallery-dust"></canvas>
+        <div class="gallery-spot" id="gallerySpot"></div>
+      </div>
+
+      <div class="wrap">
+        <div class="section-head center gallery-head">
+          <p class="kicker diamond"><span aria-hidden="true">◆</span> Products <span aria-hidden="true">◆</span></p>
+          <h2>Every piece,<br /><em>together.</em></h2>
+          <p class="sub">Browse the complete InkRave collection by category.</p>
+        </div>
+
+        <div class="masonry" id="galleryMasonry">
+          <article class="g-card float-y" style="--rot:-2deg" data-depth="0.12" data-cat="pen-stands" data-src="images/pen-stand-1.jpg" data-title="Portrait Desk Stand" data-desc="Laser-etched couple portrait on a handcrafted wooden pen stand." data-story="Designed for desks that hold more than pens — a daily reminder of love." data-category="Pen Stands">
+            <div class="g-card-inner">
+              <div class="g-media h-portrait"><img src="images/pen-stand-1.jpg" alt="Portrait desk stand" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Pen Stands</span>
+                <h3>Portrait Desk Stand</h3>
+                <p>Laser-etched memory for everyday desks.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+
+          <span class="g-ornament spark" aria-hidden="true"></span>
+
+          <article class="g-card float-x" style="--rot:2deg" data-depth="0.22" data-cat="keychains" data-src="images/keychain-1.jpg" data-title="Named Metal Keychain" data-desc="Precision-engraved metal keychain with lasting personalization." data-story="Carried every day — a small luxury that never leaves their pocket." data-category="Keychains">
+            <div class="g-card-inner">
+              <div class="g-media h-square"><img src="images/keychain-1.jpg" alt="Metal keychain" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Keychains</span>
+                <h3>Named Metal Keychain</h3>
+                <p>Everyday luxury, engraved forever.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="g-card float-y slow" style="--rot:1.6deg" data-depth="0.18" data-cat="bracelets" data-src="images/bracelet-1.jpg" data-title="Leather Name Cuff" data-desc="Soft leather bracelet with laser-burned name and finishing." data-story="A gift worn close — subtle, personal, and impossible to forget." data-category="Bracelets">
+            <div class="g-card-inner">
+              <div class="g-media h-landscape"><img src="images/bracelet-1.jpg" alt="Leather bracelet" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Bracelets</span>
+                <h3>Leather Name Cuff</h3>
+                <p>Names worn close to the pulse.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+
+          <span class="g-ornament ring" aria-hidden="true"></span>
+
+          <article class="g-card float-diag" style="--rot:-2deg" data-depth="0.14" data-cat="pen-stands" data-src="images/pen-stand-2.jpg" data-title="Happy Family Stand" data-desc="Handheld showcase of a family portrait lasered into warm wood." data-story="Crafted from a single photo — three faces, one forever keepsake." data-category="Pen Stands">
+            <div class="g-card-inner">
+              <div class="g-media h-portrait"><img src="images/pen-stand-2.jpg" alt="Family pen stand" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Pen Stands</span>
+                <h3>Happy Family Stand</h3>
+                <p>A portrait you can hold.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="g-card g-featured float-y" style="--rot:0.8deg" data-depth="0.08" data-cat="custom" data-src="images/pen-stand-4.jpg" data-title="Editor’s Pick — Custom Brand Stand" data-desc="Signature engraving for studios and personal brands." data-story="Chosen for its balance of craft and character — a best-seller for creative professionals." data-category="Custom Orders">
+            <div class="g-card-inner">
+              <span class="g-badge">Editor’s Pick</span>
+              <div class="g-media h-feature"><img src="images/pen-stand-4.jpg" alt="Custom brand pen stand" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Custom Orders</span>
+                <h3>Custom Brand Stand</h3>
+                <p>Most loved gift for makers &amp; studios.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="g-card float-x" style="--rot:2deg" data-depth="0.26" data-cat="keychains" data-src="images/multicolor-keychain-2.jpg" data-title="LED Crystal Glow" data-desc="Multicolor LED crystal keychain with vivid light diffusion." data-story="When the lights dim, the memory glows — gift-boxed and unforgettable." data-category="Keychains">
+            <div class="g-card-inner">
+              <div class="g-media h-square"><img src="images/multicolor-keychain-2.jpg" alt="LED crystal keychain" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Keychains</span>
+                <h3>LED Crystal Glow</h3>
+                <p>Light that carries a name.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+
+          <span class="g-ornament dot" aria-hidden="true"></span>
+
+          <article class="g-card float-diag" style="--rot:2.2deg" data-depth="0.16" data-cat="wooden" data-src="images/wooden-keychain-3.jpg" data-title="Portrait Wood Keychain" data-desc="Natural wood with deep laser portrait detailing." data-story="Close-up craft: every grain and shadow etched for intimacy." data-category="Wooden Gifts">
+            <div class="g-card-inner">
+              <div class="g-media h-portrait"><img src="images/wooden-keychain-3.jpg" alt="Wooden portrait keychain" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Wooden Gifts</span>
+                <h3>Portrait Wood Keychain</h3>
+                <p>Detail you can feel.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="g-card float-x" style="--rot:-0.9deg" data-depth="0.24" data-cat="frames" data-src="images/frame-1.jpg" data-title="Heritage Photo Frame" data-desc="Engraved wood frame for forever moments." data-story="Lifestyle photography meets craft — made for mantelpieces and memories." data-category="Frames">
+            <div class="g-card-inner">
+              <div class="g-media h-landscape"><img src="images/frame-1.jpg" alt="Engraved photo frame" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Frames</span>
+                <h3>Heritage Photo Frame</h3>
+                <p>Wall-ready warmth.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="g-card float-y" style="--rot:1.4deg" data-depth="0.3" data-cat="wooden" data-src="images/wooden-keychain-5.jpg" data-title="Engraving Close-Up" data-desc="Macro look at laser depth and wood grain." data-story="Before the gift wrap — the precision that makes InkRave different." data-category="Wooden Gifts">
+            <div class="g-card-inner">
+              <div class="g-media h-square"><img src="images/wooden-keychain-5.jpg" alt="Wood engraving detail" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Wooden Gifts</span>
+                <h3>Engraving Close-Up</h3>
+                <p>Precision, magnified.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="g-card g-collection float-diag slow" style="--rot:-1.8deg" data-depth="0.1" data-cat="custom" data-src="images/pen-stand-3.jpg" data-title="New Collection — Held in Light" data-desc="A featured set of handheld portrait stands against bold color." data-story="Our newest drop for gifting seasons — bold backdrops, intimate portraits." data-category="Custom Orders" data-new="true">
+            <div class="g-card-inner">
+              <span class="g-badge soft">New Collection</span>
+              <div class="g-media h-feature"><img src="images/pen-stand-3.jpg" alt="New collection pen stand" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Featured</span>
+                <h3>Held in Light</h3>
+                <p>Bold color. Intimate craft.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+
+          <span class="g-ornament spark" aria-hidden="true"></span>
+
+          <article class="g-card float-y" style="--rot:1.8deg" data-depth="0.15" data-cat="frames" data-src="images/frame-3.jpg" data-title="Wood Slice Keepsake" data-desc="Natural wood-slice plaque with laser portrait work." data-story="Organic edges, precise etching — nature meeting machine." data-category="Frames">
+            <div class="g-card-inner">
+              <div class="g-media h-portrait"><img src="images/frame-3.jpg" alt="Wood slice frame" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Frames</span>
+                <h3>Wood Slice Keepsake</h3>
+                <p>Organic. Permanent.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="g-card float-x slow" style="--rot:-1.4deg" data-depth="0.21" data-cat="bracelets" data-src="images/bracelet-2.jpg" data-title="Polished Name Band" data-desc="Sleek cuff with crisp laser lettering." data-story="Minimal on the wrist, maximal in meaning." data-category="Bracelets">
+            <div class="g-card-inner">
+              <div class="g-media h-landscape"><img src="images/bracelet-2.jpg" alt="Polished bracelet" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Bracelets</span>
+                <h3>Polished Name Band</h3>
+                <p>Quiet luxury, daily.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="g-card float-diag" style="--rot:2deg" data-depth="0.27" data-cat="keychains" data-src="images/keychain-3.jpg" data-title="Custom Shape Charm" data-desc="Silhouette metal keychain cut and engraved to order." data-story="From sketch to pocket — custom forms for custom lives." data-category="Keychains">
+            <div class="g-card-inner">
+              <div class="g-media h-square"><img src="images/keychain-3.jpg" alt="Custom shape keychain" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Keychains</span>
+                <h3>Custom Shape Charm</h3>
+                <p>Your form. Our laser.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="g-card g-featured float-y" style="--rot:-0.6deg" data-depth="0.09" data-cat="pen-stands" data-src="images/pen-stand-3.jpg" data-title="Best Seller — Family Portrait Stand" data-desc="Our most ordered handheld family engraving." data-story="Voted most-loved gift this season — bold red backdrop, intimate wood." data-category="Pen Stands">
+            <div class="g-card-inner">
+              <span class="g-badge">Best Seller</span>
+              <div class="g-media h-feature"><img src="images/pen-stand-3.jpg" alt="Best seller pen stand" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Pen Stands</span>
+                <h3>Family Portrait Stand</h3>
+                <p>Most loved gift of the season.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="g-card float-x" style="--rot:1.1deg" data-depth="0.23" data-cat="wooden" data-src="images/wooden-keychain-1.jpg" data-title="Name Wood Tag" data-desc="Natural wood name keychain with clean laser type." data-story="Simple, warm, and endlessly giftable." data-category="Wooden Gifts">
+            <div class="g-card-inner">
+              <div class="g-media h-square"><img src="images/wooden-keychain-1.jpg" alt="Wooden name keychain" loading="lazy" /></div>
+              <div class="g-overlay">
+                <span class="g-tag">Wooden Gifts</span>
+                <h3>Name Wood Tag</h3>
+                <p>Warm wood. Clear type.</p>
+                <span class="g-cta">View Product →</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <img src="images/logo.png" alt="" width="48" height="48" />
+        <p class="giant">INKRAVE</p>
+        <p class="tag">AI-Powered Precision That Makes Identity.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="categories.html">Categories</a>
+          <a href="products.html">Products</a>
+          <a href="how-to-order.html">How to Order</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+        <div>
+          <h4>Craft</h4>
+          <a href="categories.html">Pen Stands</a>
+          <a href="categories.html">Keychains</a>
+          <a href="categories.html">Multicolor</a>
+          <a href="categories.html">Bracelets</a>
+          <a href="categories.html">Wooden</a>
+          <a href="categories.html">Frames</a>
+        </div>
+        <div>
+          <h4>Studio</h4>
+          <a href="tel:+919353051017">+91 9353051017</a>
+          <p>Bangalore 560045</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+            <a href="https://wa.me/919353051017" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i data-lucide="message-circle"></i></a>
+            <a href="tel:+919353051017" aria-label="Call"><i data-lucide="phone"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom wrap">
+      <p>&copy; <span id="year"></span> InkRave Labs. Crafted with precision.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919353051017" class="wa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+  <button class="top" id="topBtn" aria-label="Top"><i data-lucide="arrow-up"></i></button>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
+    <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
+    <button class="lb-nav next" id="lbNext" type="button" aria-label="Next">›</button>
+    <div class="lb-stage">
+      <div class="lb-media">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <aside class="lb-meta">
+        <span class="lb-cat" id="lbCat"></span>
+        <h3 id="lbTitle"></h3>
+        <p id="lbDesc"></p>
+        <p class="lb-story" id="lbStory"></p>
+        <a class="btn primary" id="lbOrder" href="https://wa.me/919353051017" target="_blank" rel="noopener noreferrer">Order This Piece →</a>
+      </aside>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0"></script>
+  <script>
+    const categoryMap = {
+      "pen-stands": {
+        title: "Pen Stands",
+        page: "pen-stands.html",
+        subtitle: "Beautifully crafted pen stands for your desk."
+      },
+      "bracelets": {
+        title: "Bracelets",
+        page: "bracelets.html",
+        subtitle: "Stylish bracelets that express your personality."
+      },
+      "keychains": {
+        title: "Keychains",
+        page: "keychains.html",
+        subtitle: "Carry your memories wherever you go."
+      },
+      "led-crystal": {
+        title: "LED Crystal",
+        page: "led-crystal.html",
+        subtitle: "Light up your special moments."
+      },
+      "wooden-gifts": {
+        title: "Wooden Gifts",
+        page: "wooden-gifts.html",
+        subtitle: "Unique wooden gifts for your loved ones."
+      },
+      "frames": {
+        title: "Frames",
+        page: "frames.html",
+        subtitle: "Warm wooden frames and keepsake displays for cherished memories."
+      }
+    };
+
+    const categoryOrder = ["pen-stands", "bracelets", "keychains", "led-crystal", "wooden-gifts"];
+
+    function normalizeCategory(card) {
+      const raw = (card.dataset.category || card.dataset.cat || "").toLowerCase();
+      const title = (card.dataset.title || card.querySelector("h3")?.textContent || "").toLowerCase();
+
+      if (title.includes("led") || title.includes("crystal") || title.includes("glow")) return "led-crystal";
+      if (title.includes("frame") || title.includes("plaque") || title.includes("slice keepsake")) return "frames";
+      if (title.includes("wood") || title.includes("wooden") || title.includes("engraving close-up") || title.includes("wood slice")) return "wooden-gifts";
+      if (title.includes("bracelet") || title.includes("cuff") || title.includes("band")) return "bracelets";
+      if (title.includes("keychain") || title.includes("charm")) return "keychains";
+      if (title.includes("stand") || title.includes("desk") || title.includes("portrait stand") || title.includes("brand stand")) return "pen-stands";
+
+      if (raw.includes("pen") || raw.includes("stand")) return "pen-stands";
+      if (raw.includes("bracelet") || raw.includes("cuff") || raw.includes("band")) return "bracelets";
+      if (raw.includes("keychain") || raw.includes("charm")) return "keychains";
+      if (raw.includes("led") || raw.includes("crystal")) return "led-crystal";
+      if (raw.includes("wood") || raw.includes("wooden")) return "wooden-gifts";
+      if (raw.includes("frame") || raw.includes("plaque")) return "frames";
+
+      return "pen-stands";
+    }
+
+    function getScrollAmount(viewport, track) {
+      const firstCard = track.querySelector(".g-card");
+      if (!firstCard) return viewport.clientWidth * 0.85;
+      const firstWidth = firstCard.getBoundingClientRect().width;
+      const gap = parseFloat(getComputedStyle(track).gap || "16");
+      return Math.max(firstWidth + gap, viewport.clientWidth * 0.82);
+    }
+
+    function addBuyNowButton(card) {
+      if (!card || card.querySelector(".buy-now")) return;
+      if (card.classList.contains("g-quote") || card.classList.contains("g-review")) return;
+      const inner = card.querySelector(".g-card-inner");
+      const media = card.querySelector(".g-media");
+      const overlay = card.querySelector(".g-overlay");
+      if (!inner || !card.dataset.src) return;
+
+      if (media && overlay && overlay.parentElement !== media) {
+        media.appendChild(overlay);
+      }
+
+      /* Ensure every product image shows View Product → */
+      if (overlay) {
+        let cta = overlay.querySelector(".g-cta, .view-product");
+        if (!cta) {
+          cta = document.createElement("span");
+          cta.className = "g-cta view-product";
+          overlay.appendChild(cta);
+        }
+        cta.textContent = "View Product →";
+        cta.classList.add("view-product");
+        cta.setAttribute("role", "button");
+        cta.setAttribute("tabindex", "0");
+        cta.setAttribute("aria-label", `View ${(card.dataset.title || "product").trim()} details`);
+      }
+
+      const title = (card.dataset.title || card.querySelector("h3")?.textContent || "this piece").trim();
+      const msg = encodeURIComponent(`Hi InkRave Labs, I want to buy: ${title}`);
+      const btn = document.createElement("a");
+      btn.className = "buy-now";
+      btn.href = `https://wa.me/919353051017?text=${msg}`;
+      btn.target = "_blank";
+      btn.rel = "noopener noreferrer";
+      btn.setAttribute("aria-label", `Buy ${title} on WhatsApp`);
+      btn.textContent = "BUY NOW";
+      btn.addEventListener("click", (e) => e.stopPropagation());
+      card.classList.add("has-buy-now");
+      inner.appendChild(btn);
+    }
+
+    const gallery = document.getElementById("galleryMasonry");
+    if (gallery) {
+      const cards = Array.from(document.querySelectorAll(".g-card"));
+      const groupedCards = new Map();
+
+      cards.forEach((card) => {
+        const key = normalizeCategory(card);
+        if (!groupedCards.has(key)) groupedCards.set(key, []);
+        groupedCards.get(key).push(card);
+      });
+
+      gallery.innerHTML = "";
+
+      categoryOrder.forEach((key) => {
+        const items = groupedCards.get(key) || [];
+        if (!items.length) return;
+
+        const section = document.createElement("section");
+        section.className = "product-category";
+
+        const header = document.createElement("div");
+        header.className = "category-header";
+        header.innerHTML = `
+          <h3 class="category-title">${categoryMap[key].title}</h3>
+          <a class="category-viewall" href="${categoryMap[key].page}">Explore More <span aria-hidden="true">→</span></a>
+        `;
+
+        const carousel = document.createElement("div");
+        carousel.className = "category-carousel";
+
+        const prev = document.createElement("button");
+        prev.type = "button";
+        prev.className = "category-arrow prev";
+        prev.setAttribute("aria-label", `Scroll ${categoryMap[key].title} left`);
+        prev.innerHTML = "&#8249;";
+
+        const next = document.createElement("button");
+        next.type = "button";
+        next.className = "category-arrow next";
+        next.setAttribute("aria-label", `Scroll ${categoryMap[key].title} right`);
+        next.innerHTML = "&#8250;";
+
+        const viewport = document.createElement("div");
+        viewport.className = "category-viewport";
+
+        const track = document.createElement("div");
+        track.className = "category-track";
+
+        items.forEach((card) => {
+          addBuyNowButton(card);
+          track.appendChild(card);
+        });
+
+        const viewAllCard = document.createElement("a");
+        viewAllCard.href = categoryMap[key].page;
+        viewAllCard.className = "view-all-card";
+        viewAllCard.setAttribute("aria-label", `View all ${categoryMap[key].title}`);
+
+        const previewItems = items.slice(0, 4).map((card) => {
+          const img = card.querySelector("img");
+          const src = img?.src || "images/logo.png";
+          const alt = img?.alt || categoryMap[key].title;
+          return { src, alt };
+        });
+
+        const collageItems = previewItems.length >= 4 ? previewItems : [...previewItems, ...previewItems].slice(0, 4);
+        const left = collageItems[0];
+        const middleTop = collageItems[1] || left;
+        const middleBottom = collageItems[2] || left;
+        const right = collageItems[3] || left;
+
+        viewAllCard.innerHTML = `
+          <div class="g-card-inner view-all-inner">
+            <div class="view-all-collage">
+              <div class="view-all-tile">
+                <img src="${left.src}" alt="${left.alt}" loading="lazy" />
+              </div>
+
+              <div class="view-all-stack">
+                <div class="view-all-tile">
+                  <img src="${middleTop.src}" alt="${middleTop.alt}" loading="lazy" />
+                </div>
+                <div class="view-all-tile">
+                  <img src="${middleBottom.src}" alt="${middleBottom.alt}" loading="lazy" />
+                </div>
+              </div>
+
+              <div class="view-all-tile">
+                <img src="${right.src}" alt="${right.alt}" loading="lazy" />
+              </div>
+            </div>
+            <div class="view-all-overlay"><span>View All</span><span class="arrow" aria-hidden="true">→</span></div>
+          </div>
+        `;
+
+        track.appendChild(viewAllCard);
+
+        function updateArrowState() {
+          const atStart = viewport.scrollLeft <= 2;
+          const atEnd = viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 2;
+          prev.disabled = atStart;
+          next.disabled = atEnd;
+        }
+
+        prev.addEventListener("click", () => {
+          viewport.scrollBy({ left: -getScrollAmount(viewport, track), behavior: "smooth" });
+        });
+
+        next.addEventListener("click", () => {
+          viewport.scrollBy({ left: getScrollAmount(viewport, track), behavior: "smooth" });
+        });
+
+        viewport.addEventListener("scroll", updateArrowState, { passive: true });
+
+        viewport.appendChild(track);
+        carousel.appendChild(prev);
+        carousel.appendChild(viewport);
+        carousel.appendChild(next);
+
+        section.appendChild(header);
+        section.appendChild(carousel);
+        gallery.appendChild(section);
+
+        requestAnimationFrame(updateArrowState);
+      });
+    }
+  </script>
+  <script src="js/main.js?v=20260817resp1"></script>
+</body>
+</html>
